@@ -67,7 +67,7 @@ def scale(X, mu, sd):
 
 def fit_lr(X, y):
     mu, sd = X[NUMF].mean(), X[NUMF].std(ddof=0)
-    m = LogisticRegression(C=1.0, penalty="l2", class_weight="balanced", max_iter=5000)
+    m = LogisticRegression(C=1.0, class_weight="balanced", max_iter=5000)
     m.fit(scale(X, mu, sd).values, y)
     return m, mu, sd
 
